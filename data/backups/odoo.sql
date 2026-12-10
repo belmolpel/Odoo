@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict eeoXAGsgmBV1L0novmLOTZjp53VLjMI8lZbQW6G6sGtM37KZXG1XAfK77FaDX9h
+\restrict RHlQuqkswN1n5FHcvVyw1uyeOgSdTGAcZ7ZQsgt1v9TZkSC7ZazrdXmvXxReCfb
 
 -- Dumped from database version 17.12 (Debian 17.12-1.pgdg13+1)
 -- Dumped by pg_dump version 17.12 (Debian 17.12-1.pgdg13+1)
@@ -37688,5 +37688,5 @@ ALTER TABLE ONLY public.wizard_ir_model_menu_create
 -- PostgreSQL database dump complete
 --
 
-\unrestrict eeoXAGsgmBV1L0novmLOTZjp53VLjMI8lZbQW6G6sGtM37KZXG1XAfK77FaDX9h
+\unrestrict RHlQuqkswN1n5FHcvVyw1uyeOgSdTGAcZ7ZQsgt1v9TZkSC7ZazrdXmvXxReCfb
 
