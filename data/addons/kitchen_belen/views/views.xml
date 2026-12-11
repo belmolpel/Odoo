@@ -1,6 +1,6 @@
 <odoo>
   <data>
-    <!-- explicit list view definition -->
+    <!-- vista lista -->
 
     <record model="ir.ui.view" id="dish_view_list">
       <field name="name">kitchen_belen.dish</field>
@@ -9,18 +9,47 @@
         <list>
           <field name="name"/>
           <field name="description"/>
+          <field name="price"/>
+          <field name="available"/>
         </list>
       </field>
     </record>
 
 
-    <!-- actions opening views on models -->
+    <!-- vista formulario-->
+
+    <record model="ir.ui.view" id="task_view_form">
+      <field name="name">kitchen_belen.dish.form</field>
+      <field name="model">kitchen_belen.dish</field>
+      <field name="arch" type="xml">
+        <form>
+          <sheet>
+            <group>
+              <field name="name"/>
+              <field name="description"/>
+            </group>
+            <group>
+              <field name="price"/>
+              <field name="preparation_time"/>
+              <field name="available"/>
+            </group>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+
+
+    <!-- Modelos -->
 
     <record model="ir.actions.act_window" id="dish_action">
       <field name="name">Platos</field>
       <field name="res_model">kitchen_belen.dish</field>
       <field name="view_mode">list,form</field>
     </record>
+
+
+
 
 
 

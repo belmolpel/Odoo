@@ -1,2 +1,3 @@
 id,name,model_id,group_id/id,operation,domain
 access_dish_user,kitchen_belen.dish user,kitchen_belen.dish,base.group_user,crud,
+access_dish_user,kitchen_belen.category user,kitchen_belen.category,base.group_user,crud,
