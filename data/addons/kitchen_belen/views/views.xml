@@ -1,6 +1,6 @@
 <odoo>
   <data>
-    <!-- vista lista -->
+    <!-- vista lista Dish -->
 
     <record model="ir.ui.view" id="dish_view_list">
       <field name="name">kitchen_belen.dish</field>
@@ -11,14 +11,18 @@
           <field name="description"/>
           <field name="price"/>
           <field name="available"/>
+          <field name="category_id"/>
+          <field name="preparation_time"/>
+          <field name="ingredient_ids" widget="many2many_tags"/>
+          <field name="menu_ids" widget="many2many_tags"/>
         </list>
       </field>
     </record>
 
 
-    <!-- vista formulario-->
+    <!-- vista formulario Dish -->
 
-    <record model="ir.ui.view" id="task_view_form">
+    <record model="ir.ui.view" id="dish_view_form">
       <field name="name">kitchen_belen.dish.form</field>
       <field name="model">kitchen_belen.dish</field>
       <field name="arch" type="xml">
@@ -32,11 +36,126 @@
               <field name="price"/>
               <field name="preparation_time"/>
               <field name="available"/>
+              <field name="menu_ids" widget="many2many_tags"/>
+              <field name="ingredient_ids" widget="many2many_tags"/>
+              <field name="category_id"/>
             </group>
           </sheet>
         </form>
       </field>
     </record>
+
+
+    <!-- vista lista Ingrediente -->
+
+    <record model="ir.ui.view" id="ingredient_view_list">
+    <field name="name">kitchen_belen.ingredient.list</field>
+    <field name="model">kitchen_belen.ingredient</field>
+    <field name="arch" type="xml">
+        <list>
+            <field name="name"/>
+            <field name="description"/>
+            <field name="is_allergen"/>
+        </list>
+    </field>
+</record>
+
+
+<!-- vista formulario Ingrediente -->
+
+<record model="ir.ui.view" id="ingredient_view_form">
+    <field name="name">kitchen_belen.ingredient.form</field>
+    <field name="model">kitchen_belen.ingredient</field>
+    <field name="arch" type="xml">
+        <form>
+            <sheet>
+                <group>
+                    <field name="name"/>
+                    <field name="description"/>
+                    <field name="is_allergen"/>
+                </group>
+            </sheet>
+        </form>
+    </field>
+</record>
+
+
+
+
+    <!-- vista lista Menú -->
+
+    <record model="ir.ui.view" id="menu_view_list">
+    <field name="name">kitchen_belen.menu.list</field>
+    <field name="model">kitchen_belen.menu</field>
+    <field name="arch" type="xml">
+        <list>
+            <field name="name"/>
+            <field name="description"/>
+            <field name="menu_type"/>
+            <field name="start_date"/>
+            <field name="end_date"/>
+            <field name="is_active"/>
+        </list>
+    </field>
+</record>
+
+
+<!-- vista formulario Menú -->
+
+<record model="ir.ui.view" id="menu_view_form">
+    <field name="name">kitchen_belen.menu.form</field>
+    <field name="model">kitchen_belen.menu</field>
+    <field name="arch" type="xml">
+        <form>
+            <sheet>
+                <group>
+                    <field name="name"/>
+                    <field name="description"/>
+                    <field name="menu_type"/>
+                    <field name="start_date"/>
+                    <field name="end_date"/>
+                    <field name="is_active"/>
+                </group>
+            </sheet>
+        </form>
+    </field>
+</record>
+
+
+
+    <!-- vista lista Categoria -->
+
+    <record model="ir.ui.view" id="category_view_list">
+    <field name="name">kitchen_belen.category.list</field>
+    <field name="model">kitchen_belen.category</field>
+    <field name="arch" type="xml">
+        <list>
+            <field name="name"/>
+            <field name="description"/>
+        </list>
+    </field>
+</record>
+
+
+<!-- vista formulario Categoria -->
+
+<record model="ir.ui.view" id="category_view_form">
+    <field name="name">kitchen_belen.category.form</field>
+    <field name="model">kitchen_belen.category</field>
+    <field name="arch" type="xml">
+        <form>
+            <sheet>
+                <group>
+                    <field name="name"/>
+                    <field name="description"/>
+                </group>
+            </sheet>
+        </form>
+    </field>
+</record>
+
+
+
 
 
 
@@ -49,23 +168,40 @@
     </record>
 
 
+    <record model="ir.actions.act_window" id="category_action">
+      <field name="name">Categorías</field>
+      <field name="res_model">kitchen_belen.category</field>
+      <field name="view_mode">list,form</field>
+    </record>
+
+
+    <record model="ir.actions.act_window" id="menu_action">
+      <field name="name">Menú</field>
+      <field name="res_model">kitchen_belen.menu</field>
+      <field name="view_mode">list,form</field>
+    </record>
+
+
+    <record model="ir.actions.act_window" id="ingredient_action">
+      <field name="name">Ingrediente</field>
+      <field name="res_model">kitchen_belen.ingredient</field>
+      <field name="view_mode">list,form</field>
+    </record>
 
 
 
 
     <!-- Top menu item -->
 
-    <menuitem name="Cocina" id="menu_root"/>
-
-    <!-- menu categories -->
-
-    <menuitem name="Carta" id="kitchen_belen.carta" parent="menu_root"/>
+    <menuitem name="Cocina" id="menu_root" sequence="10"/>
 
     <!-- submenú -->
-    <menuitem name="Carta" id="menu_carta" parent="menu_root"/>
+    <menuitem name="Carta" id="menu_carta" parent="menu_root" sequence="10"/>
 
     <!-- actions -->
-    <menuitem name="Platos" id="menu_dish" parent="menu_carta" action="dish_action"/>
-
+    <menuitem name="Platos" id="menu_dish" parent="menu_carta" action="dish_action" sequence="10"/>
+    <menuitem name="Categoría" id="menu_category" parent="menu_carta" action="category_action" sequence="20"/>
+    <menuitem name="Menú" id="menu_menu" parent="menu_carta" action="menu_action" sequence="30"/>
+    <menuitem name="Ingrediente" id="menu_ingredient" parent="menu_carta" action="ingredient_action" sequence="40"/>
   </data>
 </odoo>

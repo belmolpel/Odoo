@@ -95,7 +95,7 @@
 
  setval 
 --------
-      2
+      4
 (1 row)
 
  setval 
@@ -150,7 +150,7 @@
 
  setval 
 --------
-    171
+    176
 (1 row)
 
  setval 
@@ -160,7 +160,7 @@
 
  setval 
 --------
-     97
+    101
 (1 row)
 
  setval 
@@ -180,7 +180,7 @@
 
  setval 
 --------
-     21
+     30
 (1 row)
 
  setval 
@@ -195,17 +195,12 @@
 
  setval 
 --------
-     15
+     28
 (1 row)
 
  setval 
 --------
-     13
-(1 row)
-
- setval 
---------
-      1
+     27
 (1 row)
 
  setval 
@@ -255,27 +250,32 @@
 
  setval 
 --------
-    422
+      1
 (1 row)
 
  setval 
 --------
-  10774
+    437
 (1 row)
 
  setval 
 --------
-   1917
+  11467
 (1 row)
 
  setval 
 --------
-    797
+   1985
 (1 row)
 
  setval 
 --------
-    570
+    800
+(1 row)
+
+ setval 
+--------
+    640
 (1 row)
 
  setval 
@@ -285,7 +285,7 @@
 
  setval 
 --------
-     23
+     24
 (1 row)
 
  setval 
@@ -330,7 +330,7 @@
 
  setval 
 --------
-     82
+     84
 (1 row)
 
  setval 
@@ -340,7 +340,12 @@
 
  setval 
 --------
-    264
+    268
+(1 row)
+
+ setval 
+--------
+      1
 (1 row)
 
  setval 
@@ -355,7 +360,7 @@
 
  setval 
 --------
-     23
+     41
 (1 row)
 
  setval 
@@ -365,7 +370,7 @@
 
  setval 
 --------
-     47
+     89
 (1 row)
 
  setval 
@@ -375,7 +380,7 @@
 
  setval 
 --------
-     23
+     40
 (1 row)
 
  setval 
@@ -440,7 +445,7 @@
 
  setval 
 --------
-      3
+      5
 (1 row)
 
  setval 
@@ -505,7 +510,7 @@
 
  setval 
 --------
-      1
+      2
 (1 row)
 
  setval 
@@ -530,7 +535,17 @@
 
  setval 
 --------
-      3
+      1
+(1 row)
+
+ setval 
+--------
+      4
+(1 row)
+
+ setval 
+--------
+      1
 (1 row)
 
  setval 

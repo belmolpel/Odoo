@@ -17,6 +17,7 @@ Long description of module's purpose
     'version': '0.1',
     'license': 'LGPL-3',
     'application': True,
+    #'sequence': 1,
 
     # any module necessary for this one to work correctly
     'depends': ['base'],

@@ -1,3 +1,5 @@
 id,name,model_id,group_id/id,operation,domain
 access_dish_user,kitchen_belen.dish user,kitchen_belen.dish,base.group_user,crud,
-access_dish_user,kitchen_belen.category user,kitchen_belen.category,base.group_user,crud,
+access_category_user,kitchen_belen.category user,kitchen_belen.category,base.group_user,crud,
+access_menu_user,kitchen_belen.menu user,kitchen_belen.menu,base.group_user,crud,
+access_ingredient_user,kitchen_belen.ingredient user,kitchen_belen.ingredient,base.group_user,crud,
