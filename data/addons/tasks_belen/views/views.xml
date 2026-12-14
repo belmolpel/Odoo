@@ -9,6 +9,8 @@
         <list>
           <field name="name"/>
           <field name="description"/>
+          <field name="sprint_id"/>
+          <field name="technology_ids" widget="many2many_tags"/>
         </list>
       </field>
     </record>

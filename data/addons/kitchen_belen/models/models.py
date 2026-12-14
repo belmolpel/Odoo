@@ -128,7 +128,7 @@ class Menu(models.Model):
 class Ingredient(models.Model):
     _name = 'kitchen_belen.ingredient'
     _description = 'Menú'
-    _rec_name = 'name
+    _rec_name = 'name'
 
     name = fields.Char(
         string="Nombre",
