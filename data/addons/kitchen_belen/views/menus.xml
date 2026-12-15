@@ -1,0 +1,18 @@
+<odoo>
+  <data>
+
+    <!-- Top menu item -->
+
+    <menuitem name="Cocina" id="menu_root" sequence="10"/>
+
+    <!-- submenú -->
+    <menuitem name="Carta" id="menu_carta" parent="menu_root" sequence="10"/>
+
+    <!-- actions -->
+    <menuitem name="Platos" id="menu_dish" parent="menu_carta" action="dish_action" sequence="10"/>
+    <menuitem name="Categoría" id="menu_category" parent="menu_carta" action="category_action" sequence="20"/>
+    <menuitem name="Menú" id="menu_menu" parent="menu_carta" action="menu_action" sequence="30"/>
+    <menuitem name="Ingrediente" id="menu_ingredient" parent="menu_carta" action="ingredient_action" sequence="40"/>
+    
+  </data>
+</odoo>

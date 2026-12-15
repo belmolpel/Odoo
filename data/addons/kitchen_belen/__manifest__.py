@@ -25,7 +25,11 @@ Long description of module's purpose
     # always loaded
     'data': [
         'security/ir.access.csv',
-        'views/views.xml',
+        'views/dish_views.xml',
+        'views/category_views.xml',
+        'views/menu_views.xml',
+        'views/ingredient_views.xml',
+        'views/menus.xml',
     ],
 }
 

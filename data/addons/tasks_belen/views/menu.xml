@@ -1,0 +1,24 @@
+<odoo>
+  <data>
+
+    <!-- Menú principal -->
+
+    <menuitem name="Tareas Belen" id="menu_root" sequence="1"/>
+
+    <!-- menu categories -->
+
+    <menuitem name="Gestión" id="menu_management" parent="menu_root"/>
+
+    <!-- Opciones que lanzan acciones -->
+    <menuitem name="Tareas" id="menu_tasks" parent="menu_management"
+              action="task_action"/>
+
+    <menuitem name="Sprints" id="menu_tasks2" parent="menu_management"
+                  action="sprint_action"/>
+
+    <menuitem name="Tecnologías" id="menu_tasks3" parent="menu_management"
+                  action="action_technologies"/>
+
+
+  </data>
+</odoo>

@@ -1,0 +1,16 @@
+<odoo>
+  <data>
+
+    <!-- MODELOS -->
+
+
+    <record model="ir.actions.act_window" id="action_technologies">
+        <field name="name">Tecnologías</field>
+        <field name="res_model">tasks_belen.technology</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+
+
+  </data>
+</odoo>

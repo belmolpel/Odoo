@@ -25,7 +25,10 @@ Long description of module's purpose
     # always loaded
     'data': [
         'security/ir.access.csv',
-        'views/views.xml',
+        'views/task_views.xml',
+        'views/sprint_views.xml',
+        'views/technology_views.xml',
+        'views/menu.xml',
     ],
 }
 

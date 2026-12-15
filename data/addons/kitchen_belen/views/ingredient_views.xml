@@ -1,0 +1,52 @@
+<odoo>
+  <data>
+
+    <!-- vista lista Ingrediente -->
+
+    <record model="ir.ui.view" id="ingredient_view_list">
+    <field name="name">kitchen_belen.ingredient.list</field>
+    <field name="model">kitchen_belen.ingredient</field>
+    <field name="arch" type="xml">
+        <list>
+            <field name="name"/>
+            <field name="description"/>
+            <field name="is_allergen"/>
+        </list>
+    </field>
+</record>
+
+
+<!-- vista formulario Ingrediente -->
+
+<record model="ir.ui.view" id="ingredient_view_form">
+    <field name="name">kitchen_belen.ingredient.form</field>
+    <field name="model">kitchen_belen.ingredient</field>
+    <field name="arch" type="xml">
+        <form>
+            <sheet>
+                <group>
+                    <field name="name"/>
+                    <field name="description"/>
+                    <field name="is_allergen"/>
+                </group>
+            </sheet>
+        </form>
+    </field>
+</record>
+
+
+
+
+    <!-- Modelos -->
+
+
+    <record model="ir.actions.act_window" id="ingredient_action">
+      <field name="name">Ingrediente</field>
+      <field name="res_model">kitchen_belen.ingredient</field>
+      <field name="view_mode">list,form</field>
+    </record>
+
+
+
+  </data>
+</odoo>
