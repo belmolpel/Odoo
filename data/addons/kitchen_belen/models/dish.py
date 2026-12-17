@@ -60,6 +60,21 @@ class Dish(models.Model):
         help="Código generado automáticamente a partir del IVA"
     )
 
+
+    discount = fields.Float (
+        string = "Descuento (%)",
+        help = "Descuento aplicado al plato"
+    )
+
+
+    
+    final_price = fields.Float(
+        string="Precio final",
+        store=True,
+        compute="_compute_final_price",
+        help="Código generado automáticamente a partir del precio final"
+    )
+
     
      #---------------------------- campos computados --------------------------------
 
@@ -74,9 +89,17 @@ class Dish(models.Model):
                 dish.code = dish.category_id.name[:3].upper() + "_" + str(dish._origin.id)
 
 
-    @api.depends('price_id.name')
+    @api.depends('price')
     def _compute_price_with_vat(self):
         for dish in self:
             dish.price_with_vat = dish.price * 1.10
+
+
+
+
+    @api.depends('price', 'discount')
+    def _compute_final_price(self):
+        for dish in self:
+            dish.final_price = dish.price * (1 - dish.discount / 100.0)
 
     #--------------------------------------------------------------------------------

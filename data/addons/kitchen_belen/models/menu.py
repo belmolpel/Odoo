@@ -1,4 +1,4 @@
-from odoo import models, fields
+from odoo import models, fields, api
 
 class Menu(models.Model):
     _name = 'kitchen_belen.menu'
@@ -47,7 +47,20 @@ class Menu(models.Model):
     help="Platos en el menú")
 
 
+    total_price = fields.Float(
+    string="Precio total",
+    compute="_compute_total_price",
+    store=True
+    )
 
 
+     #---------------------------- campos computados --------------------------------
+
+    @api.depends('dish_ids.final_price')
+    def _compute_total_price(self):
+        for menu in self:
+            menu.total_price = sum(menu.dish_ids.mapped('final_price'))
+
+     #--------------------------------------------------------------------------------
 
 
