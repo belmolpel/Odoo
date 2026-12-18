@@ -1,4 +1,5 @@
 from odoo import models, fields, api
+from odoo.exceptions import ValidationError
 
 class Menu(models.Model):
     _name = 'kitchen_belen.menu'
@@ -26,6 +27,7 @@ class Menu(models.Model):
     start_date = fields.Date (
         string = "Fecha de inicio",
         required = True,
+        default=fields.Date.context_today,
         help = "Introduce aquí la fecha de inicio"
     )
 
@@ -54,6 +56,13 @@ class Menu(models.Model):
     )
 
 
+    user_id = fields.Many2one(
+        'res.users',
+        string="Responsable",
+        default=lambda self: self.env.user,
+        help="Persona responsable de la tarea")
+
+
      #---------------------------- campos computados --------------------------------
 
     @api.depends('dish_ids.final_price')
@@ -61,6 +70,21 @@ class Menu(models.Model):
         for menu in self:
             menu.total_price = sum(menu.dish_ids.mapped('final_price'))
 
-     #--------------------------------------------------------------------------------
+     #------------------------------ validaciones -------------------------------------
+
+    @api.constrains('start_date', 'end_date')
+    def _check_menu_dates(self):
+        for menu in self:
+            if menu.end_date and menu.end_date < menu.start_date:
+                raise ValidationError(
+                    "La fecha de fin del menú no puede ser anterior a la de inicio.")
+
+
+    @api.constrains('is_active', 'dish_ids')
+    def _check_menu_dishes(self):
+        for menu in self:
+            if menu.is_active and not menu.dish_ids:
+                raise ValidationError(
+                    "El menú debe de tener algún plato si está activo.")
 
 
